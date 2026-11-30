@@ -1,56 +1,74 @@
-<!-- William Dunn - 10/15/20 -->
-<!-- last updated 7/1/25 -->
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<title>William Dunn | DevOps Engineer</title>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<link href="index.css" rel="stylesheet">
-<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
-<script src="https://kit.fontawesome.com/c0f34658f7.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/typeit@8.0.2/dist/index.umd.js"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RSVV0B6J71"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-RSVV0B6J71');
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101419">
+  <meta name="description" content="Will Dunn is a Chicago-based DevOps engineer working on cloud infrastructure, release pipelines, and robotics side projects.">
+  <title>Will Dunn | DevOps Engineer</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" href="images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RSVV0B6J71"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-RSVV0B6J71');
+  </script>
 </head>
-
 <body>
-    <header></header>
-    <main id="MAIN">
-        <h1><span id="myElement"></span></h1>
-        <script>
-            new TypeIt("#myElement", {loop: true, cursor: false})
-            .type("William Dunn", {lifelike: true}).pause(14000).delete()
-            .type("Software Developer", {lifelike: true}).pause(2600).delete()
-            .type("DevOps Engineer", {lifelike: true}).pause(2600).delete()
-            .type("Cloud Infrastructure Specialist", {lifelike: true}).pause(2600).delete()
-            .type("Problem Solver", {lifelike: true}).pause(2600).delete()
-            .go();
-        </script>
-
-    </main> 
-
-   <footer>
-       <ul>
-           <li><a href="https://github.com/williamDunn" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-github-square"></i></a></li>
-           <li><a href="https://www.linkedin.com/in/will-dunn/" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-linkedin"></i></a></li>
-           <li><a href="mailto:willgarydunn@gmail.com/">
-                 <i class="fas fa-paper-plane"></i></a></li>
-           <li><a href="WilliamDunnCV.pdf" target="_blank" rel="noopener noreferrer"> 
-                 <i class="fas fa-file-pdf"></i></a></li>
-       </ul>
-   </footer>
-
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="frame mast">
+    <a class="brand" href="#main" aria-label="Will Dunn, introduction"><span class="mark" aria-hidden="true">w<span>d</span></span>willdunn.dev</a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="WilliamDunnCV.pdf">Résumé <small>PDF</small></a></nav>
+  </header>
+  <main id="main">
+    <section class="frame hero" aria-labelledby="intro">
+      <div class="intro">
+        <p class="location">Chicago, Illinois</p>
+        <h1 id="intro">Will Dunn<span class="cursor" aria-hidden="true"></span></h1>
+        <p class="role">DevOps engineer</p>
+        <p class="lead">I build release pipelines and automate cloud infrastructure across Azure and AWS.</p>
+        <div class="actions"><a class="button" href="#vm-images">See the image build</a><a class="under" href="mailto:willgarydunn@gmail.com">Email me</a></div>
+      </div>
+      <figure class="plate">
+        <img src="images/image-build.webp" width="840" height="590" alt="Exploded technical illustration of the provisioning layer between a base image and a finished VM image.">
+        <figcaption><span>VM image build</span><span>Exploded view</span></figcaption>
+      </figure>
+    </section>
+    <section class="frame work" id="work" aria-labelledby="work-heading">
+      <h2 id="work-heading">Selected work</h2>
+      <article class="project" id="vm-images">
+        <div class="description">
+          <p class="kind">Infrastructure automation</p>
+          <h3>On-demand VM images</h3>
+          <p>At Billtrust, I connected Jenkins, Packer, and PowerShell so the team could start a build on demand and get a configured virtual machine image.</p>
+          <details>
+            <summary>Build notes</summary>
+            <p>I automated the machine setup in PowerShell and integrated the Packer build with Jenkins. That put the provisioning steps in code and gave the team a repeatable way to produce the next image.</p>
+          </details>
+        </div>
+        <div class="flow">
+          <h4>From build request to image</h4>
+          <ol>
+            <li><strong>Jenkins</strong><span>Starts the image build on demand.</span></li>
+            <li><strong>Packer + PowerShell</strong><span>Build and configure the machine image.</span></li>
+            <li><strong>VM image</strong><span>A reusable starting point for new machines.</span></li>
+          </ol>
+        </div>
+      </article>
+      <article class="project bench">
+        <div class="description">
+          <p class="kind">Personal project</p>
+          <h3>Benchkin</h3>
+          <p>What can I actually try with this robot? I built Benchkin to answer that question. It connects robot profiles to projects, hardware requirements, and original sources.</p>
+          <a class="under" href="images/benchkin-directory.webp">View the full screenshot</a>
+        </div>
+        <figure class="screen"><img src="images/benchkin-directory.webp" width="1260" height="820" loading="lazy" alt="Benchkin’s searchable robot directory showing 1X NEO, ABB IRB 120, Boston Dynamics Atlas, and Spot."></figure>
+      </article>
+    </section>
+  </main>
+  <footer class="frame foot"><span>Will Dunn</span><nav aria-label="Contact and profiles"><a href="mailto:willgarydunn@gmail.com">Email</a><a href="https://github.com/williamDunn">GitHub</a><a href="https://www.linkedin.com/in/will-dunn/">LinkedIn</a></nav></footer>
 </body>
 </html>
