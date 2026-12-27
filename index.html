@@ -1,6 +1,3 @@
-<!-- William Dunn - 10/15/20 -->
-<!-- last updated 7/1/25 -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,8 +8,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
-<script src="https://kit.fontawesome.com/c0f34658f7.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/typeit@8.0.2/dist/index.umd.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RSVV0B6J71"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -24,31 +19,34 @@
 </head>
 
 <body>
-    <header></header>
-    <main id="MAIN">
-        <h1><span id="myElement"></span></h1>
-        <script>
-            new TypeIt("#myElement", {loop: true, cursor: false})
-            .type("William Dunn", {lifelike: true}).pause(14000).delete()
-            .type("Software Developer", {lifelike: true}).pause(2600).delete()
-            .type("DevOps Engineer", {lifelike: true}).pause(2600).delete()
-            .type("Cloud Infrastructure Specialist", {lifelike: true}).pause(2600).delete()
-            .type("Problem Solver", {lifelike: true}).pause(2600).delete()
-            .go();
-        </script>
-
-    </main> 
-
-   <footer>
+<main><h1>William Dunn</h1>
+<p><span aria-hidden="true">&gt; </span><span id="role">DevOps Engineer</span></p></main>
+<script>
+const roles=['DevOps Engineer','Cloud Infrastructure Specialist','Software Developer','Problem Solver'];
+const role=document.getElementById('role');
+let index=0;
+function tick(){
+ const word=roles[index];
+ if(role.textContent===word){index=(index+1)%roles.length;setTimeout(erase,3200);return}
+ role.textContent=word.slice(0,role.textContent.length+1);
+ setTimeout(tick,68);
+}
+function erase(){
+ role.textContent=role.textContent.slice(0,-1);
+ setTimeout(role.textContent?erase:tick,role.textContent?35:170)
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tick();
+</script>
+<footer>
        <ul>
            <li><a href="https://github.com/williamDunn" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-github-square"></i></a></li>
+                <svg role="img" aria-label="GitHub" viewBox="0 0 24 24"><path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.3.8-.6v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0c2.2-1.4 3.1-1.1 3.1-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1.1.8 2.1v3c0 .3.2.7.8.6A11 11 0 0 0 12 1"/></svg></a></li>
            <li><a href="https://www.linkedin.com/in/will-dunn/" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-linkedin"></i></a></li>
-           <li><a href="mailto:willgarydunn@gmail.com/">
-                 <i class="fas fa-paper-plane"></i></a></li>
+                <svg role="img" aria-label="LinkedIn" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="2"/><text x="3" y="20" fill="#121212" font-family="Arial" font-weight="bold" font-size="21">in</text></svg></a></li>
+           <li><a href="mailto:willgarydunn@gmail.com">
+                 <svg role="img" aria-label="Email" viewBox="0 0 24 24"><path d="M1 11 23 1 19 23 12 17 8 21 8 15 20 4 6 13Z"/></svg></a></li>
            <li><a href="WilliamDunnCV.pdf" target="_blank" rel="noopener noreferrer"> 
-                 <i class="fas fa-file-pdf"></i></a></li>
+                 <svg role="img" aria-label="CV" viewBox="0 0 24 24"><path d="M3 1H14L21 8V23H3ZM14 2V9H20Z" fill-rule="evenodd"/><text x="4" y="18" font-size="7" font-weight="bold" font-family="Arial" fill="#121212">PDF</text></svg></a></li>
        </ul>
    </footer>
 
