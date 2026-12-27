@@ -75,7 +75,11 @@ svg {
   mask-image: repeating-linear-gradient(#000 0 2px, #000c 2px 3px);
 }
 
-@media (max-width: 470px) {
-  main, footer { width: 84vw; }
-  p { font-size: 3.9vw; }
+main, footer { zoom: 1.33; }
+
+/* Keep the long title within the screen after scaling. */
+@media (max-width: 599px) {
+  main, footer { width: calc(84vw / 1.33); }
+  p { font-size: min(16px, calc(3.9vw / 1.33)); }
+  ul { gap: clamp(0px, 16vw - 46px, 14px); }
 }
