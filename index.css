@@ -80,6 +80,6 @@ main, footer { zoom: 1.33; }
 /* Keep the long title within the screen after scaling. */
 @media (max-width: 599px) {
   main, footer { width: calc(84vw / 1.33); }
-  p { font-size: min(16px, calc(3.9vw / 1.33)); }
+  p { font-size: min(16px, calc(4.358974vw / 1.33)); }
   ul { gap: clamp(0px, 16vw - 46px, 14px); }
 }
