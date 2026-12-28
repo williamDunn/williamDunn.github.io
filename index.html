@@ -16,6 +16,7 @@
 
   gtag('config', 'G-RSVV0B6J71');
 </script>
+<link rel="stylesheet" href="terminal.css">
 </head>
 
 <body>
@@ -57,5 +58,12 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tick();
        </ul>
    </footer>
 
+<dialog aria-label="Portfolio terminal">
+<header>will@chicago ~ <button id="close" aria-label="Close terminal">×</button></header>
+<div id="log" role="log" aria-live="polite" tabindex="0"></div>
+<div class="keys" aria-label="Quick commands"></div>
+<form><span>&gt;</span><input aria-label="Terminal command" placeholder="Type a command" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="100"><button aria-label="Run command">↵</button></form>
+</dialog>
+<script src="terminal.js"></script>
 </body>
 </html>

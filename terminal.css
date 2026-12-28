@@ -1,0 +1,27 @@
+:root { --ink:#e9a564; --soft:#c78e57; --line:#473321; --amber:#ffab48; --glow:0 0 6px #ff801865; }
+dialog button, dialog input, #open { color:inherit; font:inherit; background:none; border:0; padding:0; }
+dialog button, #open { cursor:pointer; }
+#open { position:relative; text-shadow:inherit; }
+#open::before { content:""; position:absolute; inset:-8px -4px; }
+#open:hover, #open:focus-visible { color:#ffd097; text-shadow:var(--glow); }
+dialog a { display:inline; width:auto; height:auto; opacity:1; filter:none; }
+dialog{font-size:16px;line-height:1.5;padding:0;width:min(94vw,600px);height:min(480px,88dvh);max-width:none;max-height:none;background:radial-gradient(ellipse at 0 0,#1d170f,#100f0d 75%);color:var(--ink);border:1px solid #694625;border-radius:9px;box-shadow:0 20px 70px #0009,0 0 40px #ff780009}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#090908c9;backdrop-filter:blur(7px)}
+header,form,.keys{display:flex;align-items:center;flex:none}
+header{padding:0 7px 0 20px;justify-content:space-between;border-bottom:1px solid var(--line);font-size:14px;color:var(--amber);letter-spacing:.03em}
+header button,form button{width:44px;height:44px;font-size:22px}
+#log{flex:1;overflow:auto;overscroll-behavior:contain;padding:18px 20px;overflow-wrap:anywhere;white-space:pre-wrap;scrollbar-color:#553a20 transparent;font-size:15px}
+#log div+div{margin-top:6px}
+#log .cmd{color:var(--amber);text-shadow:var(--glow);margin-top:18px}
+#log .cmd:first-child{margin-top:0}
+#log a{text-underline-offset:4px;color:#ffc986}
+.keys{flex-wrap:wrap;padding:6px 14px;gap:0 5px;border-top:1px solid var(--line)}
+.keys button{font-size:13px;min-height:36px;padding:0 6px;color:var(--soft)}
+dialog button:hover,.keys button:focus-visible{color:#ffd090;text-shadow:var(--glow)}
+form{padding:5px 8px 5px 20px;color:var(--amber);gap:10px;background:#ffffff03;border-top:1px solid var(--line)}
+input{min-width:0;flex:1;outline:none;caret-color:var(--amber);font-size:16px}
+input::placeholder{color:#ac845e}
+form:focus-within{border-color:#985e2c}
+@media(max-width:520px){dialog{height:min(600px,92dvh)}#log{font-size:14px;padding:14px}.keys{padding:4px 8px;gap:0}.keys button{min-height:38px}header,form{padding-left:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
