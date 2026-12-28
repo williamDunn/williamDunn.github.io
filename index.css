@@ -30,6 +30,8 @@ h1 {
   }
 }
 
+body { --prompt-size: clamp(12px, 4vw, 16px); }
+
 p {
   margin: 0 0 0 -.13em;
   height: 1.5em;
@@ -43,33 +45,37 @@ p {
 #role { opacity: .86; }
 
 ul {
+  position: relative;
   display: flex;
   gap: 14px;
-  margin: 19px 0 0 -14px;
+  --icon-inset: 14px;
+  margin: 19px 0 0 calc(-1 * var(--icon-inset));
   padding: 0;
   list-style: none;
 }
 
 a {
-  position: relative;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   color: inherit;
   opacity: .76;
-  filter: drop-shadow(0 0 3px #ff801851);
-  transition: opacity .2s, transform .2s;
+  transition: opacity .2s;
 }
 
-a:hover, a:focus-visible {
+a:is(:hover, :focus-visible, :active) {
   opacity: 1;
   color: #ffcc84;
-  transform: translateY(-2px);
   outline-color: currentColor;
 }
 
+a:is(:hover, :focus-visible, :active) svg { transform: translateY(-2px); }
+
 svg {
+  overflow: visible;
+  filter: drop-shadow(0 0 3px #ff801851);
+  transition: transform .2s;
   width: 17px;
   height: 17px;
   fill: none;
@@ -85,7 +91,8 @@ main, footer { zoom: 1.33; }
 /* Keep the long title within the screen after scaling. */
 @media (max-width: 599px) {
   main, footer { width: calc(84vw / 1.33); }
-  p { font-size: min(16px, calc(4.358974vw / 1.33)); }
+  body { --prompt-size: min(16px, calc(4.358974vw / 1.33)); }
+  p { font-size: var(--prompt-size); }
   ul { gap: clamp(0px, 16vw - 46px, 14px); }
 }
 
@@ -93,7 +100,10 @@ main, footer { zoom: 1.33; }
 footer a::after {
   content: "> " attr(aria-label);
   position: absolute;
-  top: 93%;
+  top: calc(93% - 2px);
+  left: calc(var(--icon-inset) - .13 * var(--prompt-size));
+  color: #ffcc84;
+  filter: drop-shadow(0 0 3px #ff801851);
   font-size: 10px;
   white-space: nowrap;
   opacity: 0;
@@ -101,7 +111,8 @@ footer a::after {
   transition: opacity .15s;
 }
 
-footer a:is(:hover, :focus-visible)::after { opacity: 1; }
+footer a:is(:hover, :active, :focus-visible)::after { opacity: 1; }
+footer ul:has(a:hover) a:not(:hover)::after { opacity: 0; transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  a, footer a::after { transition: none; }
+  a, svg, footer a::after { transition: none; }
 }
