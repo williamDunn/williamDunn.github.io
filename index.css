@@ -51,6 +51,7 @@ ul {
 }
 
 a {
+  position: relative;
   display: grid;
   place-items: center;
   width: 44px;
@@ -71,7 +72,11 @@ a:hover, a:focus-visible {
 svg {
   width: 17px;
   height: 17px;
-  fill: currentColor;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   mask-image: repeating-linear-gradient(#000 0 2px, #000c 2px 3px);
 }
 
@@ -82,4 +87,21 @@ main, footer { zoom: 1.33; }
   main, footer { width: calc(84vw / 1.33); }
   p { font-size: min(16px, calc(4.358974vw / 1.33)); }
   ul { gap: clamp(0px, 16vw - 46px, 14px); }
+}
+
+
+footer a::after {
+  content: "> " attr(aria-label);
+  position: absolute;
+  top: 93%;
+  font-size: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s;
+}
+
+footer a:is(:hover, :focus-visible)::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  a, footer a::after { transition: none; }
 }

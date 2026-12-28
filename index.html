@@ -4,7 +4,7 @@
 <title>William Dunn | DevOps Engineer</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<link href="index.css?v=bdd4caf0" rel="stylesheet">
+<link href="index.css?v=quiet-icons" rel="stylesheet">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
@@ -25,37 +25,55 @@
 const roles=[
   'DevOps Engineer',
   'Site Reliability Engineer',
-  'Cloud Infrastructure Specialist',
+  'Cloud Engineer',
   'Software Developer',
   'AI Enthusiast',
   'Problem Solver'
 ];
 const role=document.getElementById('role');
-let index=0;
-function tick(){
- const word=roles[index];
- if(role.textContent===word){index=(index+1)%roles.length;setTimeout(erase,3200);return}
- role.textContent=word.slice(0,role.textContent.length+1);
- setTimeout(tick,68);
+let index = 0;
+
+function typeRole(deleting = false) {
+  if (document.hidden) {
+    setTimeout(() => typeRole(deleting), 300);
+    return;
+  }
+  const word = roles[index];
+  if (deleting) {
+    role.textContent = role.textContent.slice(0, -1);
+    if (!role.textContent) {
+      index = (index + 1) % roles.length;
+      setTimeout(typeRole, 420);
+    } else {
+      setTimeout(() => typeRole(true), 24 + Math.random() * 17);
+    }
+  } else if (role.textContent === word) {
+    setTimeout(() => typeRole(true), index === 0 ? 5900 : 3100);
+  } else {
+    role.textContent = word.slice(0, role.textContent.length + 1);
+    setTimeout(typeRole, 45 + Math.random() * 44);
+  }
 }
-function erase(){
- role.textContent=role.textContent.slice(0,-1);
- setTimeout(role.textContent?erase:tick,role.textContent?35:170)
-}
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tick();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) typeRole();
 </script>
 <footer>
-       <ul>
-           <li><a href="https://github.com/williamDunn" target="_blank" rel="noopener noreferrer">
-                <svg role="img" aria-label="GitHub" viewBox="0 0 24 24"><path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.3.8-.6v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0c2.2-1.4 3.1-1.1 3.1-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1.1.8 2.1v3c0 .3.2.7.8.6A11 11 0 0 0 12 1"/></svg></a></li>
-           <li><a href="https://www.linkedin.com/in/will-dunn/" target="_blank" rel="noopener noreferrer">
-                <svg role="img" aria-label="LinkedIn" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="2"/><text x="3" y="20" fill="#121212" font-family="Arial" font-weight="bold" font-size="21">in</text></svg></a></li>
-           <li><a href="mailto:willgarydunn@gmail.com">
-                 <svg role="img" aria-label="Email" viewBox="0 0 24 24"><path d="M1 11 23 1 19 23 12 17 8 21 8 15 20 4 6 13Z"/></svg></a></li>
-           <li><a href="WilliamDunnCV.pdf" target="_blank" rel="noopener noreferrer"> 
-                 <svg role="img" aria-label="CV" viewBox="0 0 24 24"><path d="M3 1H14L21 8V23H3ZM14 2V9H20Z" fill-rule="evenodd"/><text x="4" y="18" font-size="7" font-weight="bold" font-family="Arial" fill="#121212">PDF</text></svg></a></li>
-       </ul>
-   </footer>
+  <nav aria-label="Links">
+    <ul>
+      <li><a href="https://github.com/williamDunn" aria-label="github" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-3c-3 .9-4-.6-4.5-1.6-.6-1-1.2-1.1-1.2-1.1M15 22v-3.6c0-1-.3-1.7-.9-2.2 3.6-.5 7-1.8 7-7a5 5 0 0 0-1.6-3.8c.3-1 .3-2.2-.2-3.4-1.4 0-3 .8-4 1.5a13 13 0 0 0-6.6 0C7.7 2.8 6.1 2 4.7 2c-.5 1.2-.5 2.4-.2 3.4A5 5 0 0 0 3 9.2c0 5.2 3.3 6.5 6.9 7-.6.5-.9 1.2-.9 2.2V19"/></svg>
+      </a></li>
+      <li><a href="https://www.linkedin.com/in/will-dunn/" aria-label="linkedin" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7m4-7v7m0-4a3 3 0 0 1 6 0v4"/><circle cx="7" cy="6.8" r=".6"/></svg>
+      </a></li>
+      <li><a href="mailto:willgarydunn@gmail.com" aria-label="email">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3.5-8.5L2 10Zm8.5 3.5L22 2"/></svg>
+      </a></li>
+      <li><a href="WilliamDunnCV.pdf" aria-label="resume" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8.5 12h7m-7 4h5"/></svg>
+      </a></li>
+    </ul>
+  </nav>
+</footer>
 
 </body>
 </html>
