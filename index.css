@@ -76,11 +76,11 @@ svg {
   overflow: visible;
   filter: drop-shadow(0 0 3px #ff801851);
   transition: transform .2s;
-  width: 17px;
-  height: 17px;
+  width: 18.7px;
+  height: 18.7px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
   mask-image: repeating-linear-gradient(#000 0 2px, #000c 2px 3px);
