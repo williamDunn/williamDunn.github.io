@@ -98,9 +98,9 @@ main, footer { zoom: 1.33; }
 
 
 footer a::after {
-  content: "> " attr(aria-label);
+  content: attr(aria-label);
   position: absolute;
-  top: calc(93% - 2px);
+  top: calc(100% + 5px);
   left: calc(var(--icon-inset) - .13 * var(--prompt-size));
   color: #ffab48;
   filter: drop-shadow(0 0 3px #ff801851);
@@ -109,6 +109,10 @@ footer a::after {
   opacity: 0;
   pointer-events: none;
   transition: opacity .15s;
+}
+
+@media (max-width: 599px) {
+  footer a::after { top: calc(100% + 2px); }
 }
 
 footer a:is(:hover, :active, :focus-visible)::after { opacity: .76; }
