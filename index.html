@@ -4,7 +4,7 @@
 <title>William Dunn | DevOps Engineer</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<link href="index.css?v=terminal-labels" rel="stylesheet">
+<link href="index.css?v=shared-prompt" rel="stylesheet">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="images/terminal.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RSVV0B6J71"></script>
@@ -20,40 +20,6 @@
 <body>
 <main><h1>William Dunn</h1>
 <p><span aria-hidden="true">&gt; </span><span id="role">DevOps</span></p></main>
-<script>
-const roles=[
-  'DevOps',
-  'Site Reliability',
-  'Cloud Infrastructure',
-  'Software Development',
-  'AI Automation'
-];
-const role=document.getElementById('role');
-let index = 0;
-
-function typeRole(deleting = false) {
-  if (document.hidden) {
-    setTimeout(() => typeRole(deleting), 300);
-    return;
-  }
-  const word = roles[index];
-  if (deleting) {
-    role.textContent = role.textContent.slice(0, -1);
-    if (!role.textContent) {
-      index = (index + 1) % roles.length;
-      setTimeout(typeRole, 420);
-    } else {
-      setTimeout(() => typeRole(true), 34 + Math.random() * 17);
-    }
-  } else if (role.textContent === word) {
-    setTimeout(() => typeRole(true), index === 0 ? 5900 : 3100);
-  } else {
-    role.textContent = word.slice(0, role.textContent.length + 1);
-    setTimeout(typeRole, 45 + Math.random() * 44);
-  }
-}
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) typeRole();
-</script>
 <footer>
   <nav aria-label="Links">
     <ul>
@@ -73,5 +39,97 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) typeRole();
   </nav>
 </footer>
 
+<script>
+const roles=[
+  'DevOps',
+  'Site Reliability',
+  'Cloud Infrastructure',
+  'Software Development',
+  'AI Automation'
+];
+const role = document.querySelector('#role');
+const links = [...document.querySelectorAll('nav a')];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let index=0, selected=null, timer, leave, touch=false;
+function rotate(deleting=false) {
+  if (selected || reduced.matches) return;
+  if (document.hidden) { timer=setTimeout(()=>rotate(deleting),300); return }
+  const title=roles[index];
+  if (deleting) {
+    role.textContent=role.textContent.slice(0,-1);
+    if (!role.textContent) {
+      index=(index+1)%roles.length;
+      timer=setTimeout(rotate,420);
+    } else timer=setTimeout(()=>rotate(true),34+Math.random()*17);
+  } else if(role.textContent===title) {
+    timer=setTimeout(()=>rotate(true),index===0?5900:3100);
+  } else {
+    role.textContent=title.slice(0,role.textContent.length+1);
+    timer=setTimeout(rotate,45+Math.random()*44);
+  }
+}
+function select(link) {
+  clearTimeout(leave);
+  if(link===selected)return;
+  selected=link;
+  clearTimeout(timer);
+  links.forEach(a=>a.classList.toggle('selected',a===link));
+  const next=link?link.getAttribute('aria-label'):roles[index];
+  if(reduced.matches){role.textContent=next;return}
+  function type(){
+    role.textContent=next.slice(0,role.textContent.length+1);
+    if(role.textContent!==next)timer=setTimeout(type,link?55:46);
+    else if(!link)rotate();
+  }
+  function clear(){
+    role.textContent=role.textContent.slice(0,-1);
+    timer=setTimeout(role.textContent?clear:type,role.textContent?9:55);
+  }
+  clear();
+}
+
+function release() {
+  clearTimeout(leave);
+  leave = setTimeout(() => select(null), 120);
+}
+
+for (const link of links) {
+  link.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') select(link);
+  });
+  link.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'mouse' && selected === link && !link.matches(':focus-visible')) release();
+  });
+  link.addEventListener('focus', () => {
+    if (!touch && link.matches(':focus-visible')) select(link);
+  });
+  link.addEventListener('blur', () => {
+    if (selected === link) release();
+  });
+
+  // Touch has no hover. Preview on the first tap and follow on the next.
+  link.addEventListener('click', e => {
+    if (touch && e.detail > 0 && selected !== link) {
+      e.preventDefault();
+      select(link);
+    }
+  });
+}
+
+document.addEventListener('pointerdown', e => {
+  touch = e.pointerType === 'touch' || e.pointerType === 'pen';
+  if (!e.target.closest('nav a')) select(null);
+});
+document.addEventListener('keydown', e => {
+  touch = false;
+  if (e.key === 'Escape') select(null);
+});
+reduced.addEventListener('change', () => {
+  clearTimeout(timer);
+  role.textContent = selected ? selected.getAttribute('aria-label') : roles[index];
+  rotate();
+});
+rotate();
+</script>
 </body>
 </html>

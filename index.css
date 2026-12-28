@@ -64,13 +64,13 @@ a {
   transition: opacity .2s;
 }
 
-a:is(:hover, :focus-visible, :active) {
+a:is(.selected, :focus-visible) {
   opacity: 1;
   color: #ffcc84;
   outline-color: currentColor;
 }
 
-a:is(:hover, :focus-visible, :active) svg { transform: translateY(-2px); }
+a.selected svg { transform: translateY(-2px); }
 
 svg {
   overflow: visible;
@@ -97,31 +97,8 @@ main, footer { zoom: 1.33; }
 }
 
 
-footer a::after {
-  content: attr(aria-label);
-  position: absolute;
-  top: calc(100% + 5px);
-  left: calc(var(--icon-inset) - .13 * var(--prompt-size));
-  color: #ffab48;
-  filter: drop-shadow(0 0 3px #ff801851);
-  font-size: 11px;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .15s;
-}
-
-@media (max-width: 599px) {
-  footer a::after { top: calc(100% + 2px); }
-}
-
-footer a:is(:hover, :active, :focus-visible)::after { opacity: .76; }
-footer ul:has(a:hover) a:not(:hover)::after { opacity: 0; transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  a, svg, footer a::after { transition: none; }
-}
-
-
+a { cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+@media (prefers-reduced-motion: reduce) {a, svg {transition:none}}
 @property --phase { syntax: "<number>"; inherits: false; initial-value: 0; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes drift { from { --phase: 0; } to { --phase: 1; } }
