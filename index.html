@@ -4,10 +4,9 @@
 <title>William Dunn | DevOps Engineer</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<link href="index.css?v=medium-icons" rel="stylesheet">
+<link href="index.css?v=terminal-labels" rel="stylesheet">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="images/terminal.svg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RSVV0B6J71"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -44,7 +43,7 @@ function typeRole(deleting = false) {
       index = (index + 1) % roles.length;
       setTimeout(typeRole, 420);
     } else {
-      setTimeout(() => typeRole(true), 24 + Math.random() * 17);
+      setTimeout(() => typeRole(true), 34 + Math.random() * 17);
     }
   } else if (role.textContent === word) {
     setTimeout(() => typeRole(true), index === 0 ? 5900 : 3100);
