@@ -102,7 +102,7 @@ footer a::after {
   position: absolute;
   top: calc(93% - 2px);
   left: calc(var(--icon-inset) - .13 * var(--prompt-size));
-  color: #ffcc84;
+  color: #ffab48;
   filter: drop-shadow(0 0 3px #ff801851);
   font-size: 10px;
   white-space: nowrap;
@@ -111,8 +111,32 @@ footer a::after {
   transition: opacity .15s;
 }
 
-footer a:is(:hover, :active, :focus-visible)::after { opacity: 1; }
+footer a:is(:hover, :active, :focus-visible)::after { opacity: .76; }
 footer ul:has(a:hover) a:not(:hover)::after { opacity: 0; transition: none; }
 @media (prefers-reduced-motion: reduce) {
   a, svg, footer a::after { transition: none; }
+}
+
+
+@property --phase { syntax: "<number>"; inherits: false; initial-value: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes drift { from { --phase: 0; } to { --phase: 1; } }
+  h1, svg {
+    animation: drift 9s linear infinite;
+    --line: calc(var(--phase) * 6px);
+    --beam: calc(var(--phase) * 180px - 35px);
+  }
+  @supports (background-clip:text) {
+    h1 {
+      background-image:
+        linear-gradient(transparent calc(var(--beam) - 18px),#ffe9b916 var(--beam),transparent calc(var(--beam) + 13px)),
+        repeating-linear-gradient(#ffb559 var(--line),#ffb559 calc(var(--line) + 1.32px),#e8953c calc(var(--line) + 2.2px),#ffb559 calc(var(--line) + 3px));
+    }
+  }
+  svg {
+    --pos:calc(var(--beam) - 86px);
+    mask-image:
+      linear-gradient(transparent calc(var(--pos) - 18px),#0005 var(--pos),transparent calc(var(--pos) + 13px)),
+      repeating-linear-gradient(#000 var(--line),#000 calc(var(--line) + 1.32px),#000d calc(var(--line) + 2.2px),#000 calc(var(--line) + 3px));
+  }
 }
